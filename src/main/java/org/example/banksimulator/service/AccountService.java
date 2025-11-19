@@ -3,7 +3,7 @@ package org.example.banksimulator.service;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.example.banksimulator.dto.AccountBalanceResponse;
-import org.example.banksimulator.dto.CreateAccountRequest;
+import org.example.banksimulator.dto.AccountCreationRequest;
 import org.example.banksimulator.entity.Account;
 import org.example.banksimulator.entity.Customer;
 import org.example.banksimulator.globalExceptionHandler.GlobalException;
@@ -32,11 +32,11 @@ public class AccountService {
 
 
     @Transactional
-    public Account createAccountWithInitialDeposit(CreateAccountRequest createAccountRequest) throws GlobalException {
-        log.info("Account creation started for customerId={}", createAccountRequest.getCustomerId());
-        Customer customer = customerService.getCustomerById(createAccountRequest.getCustomerId());
+    public Account createAccountWithInitialDeposit(AccountCreationRequest accountCreationRequest) throws GlobalException {
+        log.info("Account creation started for customerId={}", accountCreationRequest.getCustomerId());
+        Customer customer = customerService.getCustomerById(accountCreationRequest.getCustomerId());
 
-        if (createAccountRequest.getInitialDeposit().compareTo(BigDecimal.ZERO) <= 0) {
+        if (accountCreationRequest.getInitialDeposit().compareTo(BigDecimal.ZERO) <= 0) {
             throw new GlobalException(HttpStatus.BAD_REQUEST, "Initial deposit must be greater than zero");
         }
 
@@ -49,7 +49,7 @@ public class AccountService {
 
         transactionService.createDeposit(
                 account,
-                createAccountRequest.getInitialDeposit(),
+                accountCreationRequest.getInitialDeposit(),
                 "Initial deposit"
         );
 

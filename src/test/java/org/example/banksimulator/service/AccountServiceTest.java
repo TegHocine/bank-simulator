@@ -1,7 +1,7 @@
 package org.example.banksimulator.service;
 
 import org.example.banksimulator.dto.AccountBalanceResponse;
-import org.example.banksimulator.dto.CreateAccountRequest;
+import org.example.banksimulator.dto.AccountCreationRequest;
 import org.example.banksimulator.entity.Account;
 import org.example.banksimulator.entity.Customer;
 import org.example.banksimulator.globalExceptionHandler.GlobalException;
@@ -33,7 +33,7 @@ class AccountServiceTest {
 
     @Test
     void createAccountWithInitialDeposit() throws GlobalException {
-        CreateAccountRequest request = CreateAccountRequest.builder()
+        AccountCreationRequest request = AccountCreationRequest.builder()
                 .customerId(1L)
                 .initialDeposit(BigDecimal.valueOf(100))
                 .build();

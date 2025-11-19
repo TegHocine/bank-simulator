@@ -2,7 +2,7 @@ package org.example.banksimulator.controller;
 
 import jakarta.validation.Valid;
 import org.example.banksimulator.dto.AccountBalanceResponse;
-import org.example.banksimulator.dto.CreateAccountRequest;
+import org.example.banksimulator.dto.AccountCreationRequest;
 import org.example.banksimulator.entity.Account;
 import org.example.banksimulator.globalExceptionHandler.GlobalException;
 import org.example.banksimulator.service.AccountService;
@@ -20,9 +20,9 @@ public class AccountController {
 
     @PostMapping("/with-deposit")
     public ResponseEntity<Account> createAccountWithInitialDeposit(
-            @Valid @RequestBody CreateAccountRequest createAccountRequest
+            @Valid @RequestBody AccountCreationRequest accountCreationRequest
     ) throws GlobalException {
-        return ResponseEntity.ok(accountService.createAccountWithInitialDeposit(createAccountRequest));
+        return ResponseEntity.ok(accountService.createAccountWithInitialDeposit(accountCreationRequest));
     }
 
     @GetMapping("/{accountId}/balance")

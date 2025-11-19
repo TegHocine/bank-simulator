@@ -14,7 +14,7 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class CreateAccountRequest {
+public class AccountCreationRequest {
     @Schema(description = "ID of the customer for whom the account is being created", example = "1")
     @NotNull(message = "Customer ID cannot be null")
     private Long customerId;
